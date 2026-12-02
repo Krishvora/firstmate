@@ -1,0 +1,11 @@
+Claude -> harness is_claude=1
+CLAUDE -> harness is_claude=1
+claude -> harness is_claude=1
+Codex -> harness is_claude=0
+PI -> harness is_claude=0
+Bash -> not-harness
+Python -> not-harness
+zsh -> not-harness
+Compiler -> not-harness
+OMPD -> not-harness
+Agent -> not-harness

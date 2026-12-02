@@ -1,0 +1,4 @@
+# ps of the lab primary (launched by typing 'Claude')
+90579 90578 Claude Claude
+# fm-lock.sh status from outside the session
+lock: held by live harness pid 90579

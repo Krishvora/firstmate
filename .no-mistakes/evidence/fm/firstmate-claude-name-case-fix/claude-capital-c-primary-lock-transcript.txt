@@ -1,0 +1,36 @@
+ ▐▛███▛█   Claude Code v2.1.334
+▝▜██████▀  Opus 5.5 · Claude Max
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/119d36679cc8/01M8W96ZC8GWEWVMT2R66ZSPMZ
+! echo BEFORE-FIX; /var/folders/zx/cdw8r3g94d7grq9zwmnx5ljm0000gn/T//fm-lab.YnjGvW/base/bin/fm-lock.sh; echo before_exit=$?; FM_HOME=$FM_HOME
+  /var/folders/zx/cdw8r3g94d7grq9zwmnx5ljm0000gn/T//fm-lab.YnjGvW/base/bin/fm-lock.sh status
+  ⎿  BEFORE-FIX
+     error: cannot locate harness process in ancestry
+     before_exit=1
+     lock: free
+⏺ Captain, that confirms the bug on the copy from before the fix.
+  - Lock attempt: it failed with cannot locate harness process in ancestry and exit code 1.
+  - Lock status: still free, so the session never got the lock and would have stayed read-only.
+  This is issue #8954, where a Claude Code session launched as Claude (capital C) on macOS isn't recognized. The fix on this branch is the latest commit, 1458742e, which matches harness process names
+  case-insensitively.
+  To prove the fix works, run the same two commands against the fixed bin/fm-lock.sh from the same shell. Then release the lock so the lab's FM_HOME is left clean. A passing result is exit 0 and a
+  status showing the lock held by this session. Want me to run that after-fix comparison?
+✻ Cogitated for 7s · done 4:11 PM
+! echo AFTER-FIX; bin/fm-lock.sh; echo after_exit=$?; bin/fm-lock.sh status; echo lockfile_line1=$(head -1 $FM_HOME/state/.lock); ps -o pid=,comm=,args= -p $(head -1 $FM_HOME/state/.lock)
+  ⎿  AFTER-FIX
+     lock acquired: harness pid 90579
+     after_exit=0
+     lock: held by live harness pid 90579
+     lockfile_line1=90579
+     90579 Claude Claude
+⏺ Captain, the fix works.
+  - Before the fix: the lock attempt failed with exit 1 and the lock stayed free.
+  - After the fix: the lock was acquired with exit 0 and is now held by live harness pid 90579.
+  The lock file points at process 90579, and ps shows that process is named Claude, which is exactly the capitalised name from issue #8954. So the case-insensitive matching in commit 1458742e finds
+  the right session.
+  Your test session is still holding the lock in the lab's FM_HOME. It's a throwaway lab, but releasing the lock or deleting the lab folder will keep it from confusing later runs. Want me to do that,
+  or go ahead with shipping the fix for #8954?
+✻ Sautéed for 4s · done 4:11 PM
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ release the lock and clean up the lab
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
